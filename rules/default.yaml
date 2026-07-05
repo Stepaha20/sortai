@@ -1,0 +1,77 @@
+rules:
+  - name: "Screenshots"
+    priority: 10
+    match:
+      filename_regex: "(?i)(screenshot|screen.?shot|capture)"
+    action:
+      move_to: "~/Sorted/Screenshots"
+      tag: "screenshot"
+
+  - name: "Large Photos"
+    priority: 5
+    match:
+      extension: [".jpg", ".jpeg", ".png", ".heic"]
+      min_size_mb: 5
+    action:
+      move_to: "~/Sorted/Photos/High-Res"
+
+  - name: "Invoices"
+    priority: 8
+    match:
+      extension: [".pdf"]
+      content_contains: ["invoice", "payment due", "amount owed"]
+    action:
+      move_to: "~/Sorted/Documents/Invoices"
+      tag: "finance"
+
+  - name: "Resumes"
+    priority: 8
+    match:
+      content_contains: ["curriculum vitae", "resume", "work experience", "employment history"]
+    action:
+      move_to: "~/Sorted/Documents/Resumes"
+      tag: "career"
+
+  - name: "Large Videos"
+    priority: 5
+    match:
+      extension: [".mp4", ".mkv", ".avi", ".mov"]
+      min_size_mb: 500
+    action:
+      move_to: "~/Sorted/Videos/Movies"
+
+  - name: "Short Videos"
+    priority: 4
+    match:
+      extension: [".mp4", ".mov", ".webm"]
+      max_size_mb: 50
+    action:
+      move_to: "~/Sorted/Videos/Clips"
+
+  - name: "Installers"
+    priority: 7
+    match:
+      extension: [".exe", ".msi", ".dmg", ".deb", ".rpm", ".appimage"]
+    action:
+      move_to: "~/Sorted/Installers"
+
+  - name: "Disk Images"
+    priority: 7
+    match:
+      extension: [".iso", ".img", ".vdi", ".vmdk"]
+    action:
+      move_to: "~/Sorted/DiskImages"
+
+  - name: "Torrents"
+    priority: 6
+    match:
+      extension: [".torrent"]
+    action:
+      move_to: "~/Sorted/Torrents"
+
+  - name: "Fonts"
+    priority: 5
+    match:
+      extension: [".ttf", ".otf", ".woff", ".woff2"]
+    action:
+      move_to: "~/Sorted/Fonts"
